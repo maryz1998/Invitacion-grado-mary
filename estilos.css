@@ -184,15 +184,14 @@ body {
     transform: rotateX(0deg);
 
     transition:
-        transform 1s ease,
-        z-index 0s 0.5s;
+        transform 1s ease;
 
     z-index: 5;
 }
 
 .sobre.abierto .solapa {
     transform: rotateX(180deg);
-    z-index: 1;
+
 }
 
 /* =================================
