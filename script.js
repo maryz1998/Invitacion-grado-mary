@@ -26,13 +26,13 @@ async function abrirSobre() {
     const desplazamiento = esCelular ? -155 : -190;
 
     // 1. Esperar a que termine de abrirse la solapa
-    await esperar(2000);
+    await esperar(1600);
 
     // 2. Sacar la tarjeta
     tarjeta.classList.add("salir");
 
     // 3. Esperar a que termine de salir la tarjeta
-    await esperar(1200);
+    await esperar(1800);
 
     // 4. Calcular el zoom necesario
     const anchoPantalla = window.innerWidth;

@@ -55,8 +55,8 @@ body {
     perspective: 1000px;
 
     transition:
-        opacity 1s ease,
-        transform 1s ease;
+        opacity 1.4s ease,
+        transform 1.4s ease;
 }
 
 /* Fondo interior del sobre */
@@ -111,8 +111,8 @@ body {
     transform-origin: center center;
 
     transition:
-        transform 1.2s ease,
-        opacity 1.2s ease;
+        transform 1.8s ease,
+        opacity 1.8s ease;
 }
 
 .tarjeta h2 {
