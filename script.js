@@ -26,7 +26,7 @@ async function abrirSobre() {
     const desplazamiento = esCelular ? -155 : -190;
 
     // 1. Esperar a que termine de abrirse la solapa
-    await esperar(1000);
+    await esperar(2000);
 
     // 2. Sacar la tarjeta
     tarjeta.classList.add("salir");
@@ -44,11 +44,11 @@ async function abrirSobre() {
     const zoom = Math.max(
         anchoPantalla / anchoTarjeta,
         altoPantalla / altoTarjeta
-    ) * 1.5;
+    ) * 1.25;
 
     // 5. Preparar animación del zoom
     tarjeta.style.transition =
-        "transform 2s ease-in, opacity 2s ease-in";
+        "transform 2.2s ease-in-out, opacity 1.8s ease-in-out";
 
     tarjeta.style.zIndex = "30";
 
