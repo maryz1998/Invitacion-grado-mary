@@ -1,8 +1,3 @@
-
-// =================================
-//     JAVASCRIPT: ANIMACIÓN
-//================================= -->
-
 // =================================
 //     JAVASCRIPT: ANIMACIÓN
 // =================================
@@ -69,9 +64,15 @@ async function abrirSobre() {
     // 7. Esperar a que termine el zoom
     await esperar(2000);
 
-    // 8. Desaparecer el sobre y mostrar la invitación
+    // 8. Desaparecer el sobre, ocultar la tarjeta y mostrar la invitación
     sobre.classList.add("desaparecer");
+    tarjeta.style.opacity = "0";
+    tarjeta.style.pointerEvents = "none";
     invitacion.classList.add("visible");
+
+    // Opcional: ocultar por completo tras la transición
+    await esperar(1000);
+    tarjeta.style.display = "none";
 }
 
 

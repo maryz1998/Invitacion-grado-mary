@@ -7,11 +7,7 @@
 *::after {
     box-sizing: border-box;
 }
-html,
-body {
-    max-width: 100%;
-    overflow-x: clip;
-}
+
 
 .invitacion,
 .invitacion > * {
@@ -613,4 +609,10 @@ h1.titulo-formal {
     button {
         padding: 12px 22px;
     }
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
 }
