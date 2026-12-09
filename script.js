@@ -52,7 +52,7 @@ async function abrirSobre() {
         );
 
     });
-    await esperar(1000);
+
     // 2. Sacar la tarjeta
     tarjeta.classList.add("salir");
 
