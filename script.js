@@ -32,7 +32,7 @@ async function abrirSobre() {
     tarjeta.classList.add("salir");
 
     // 3. Esperar a que termine de salir la tarjeta
-    await esperar(1800);
+    await esperar(1300);
 
     // 4. Calcular el zoom necesario
     const anchoPantalla = window.innerWidth;
