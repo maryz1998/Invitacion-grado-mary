@@ -529,8 +529,7 @@ h1.titulo-formal {
         padding: 12px;
     }
 
-    .sobre.abierto .tarjeta.salir,
-    .sobre.abierto .tarjeta:not(.zoom) {
+    .sobre.abierto .tarjeta.salir {
         transform: translateY(-155px);
     }
 
