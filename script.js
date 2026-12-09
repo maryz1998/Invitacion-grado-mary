@@ -1,6 +1,23 @@
 // =================================
 //     JAVASCRIPT: ANIMACIÓN
 // =================================
+function esperarSolapa(solapa, respaldoMs = 2000) {
+    return new Promise(resolve => {
+        let terminado = false;
+        const finalizar = () => {
+            if (!terminado) {
+                terminado = true;
+                solapa.removeEventListener("transitionend", alTerminar);
+                resolve();
+            }
+        };
+        const alTerminar = (e) => {
+            if (e.propertyName === "transform") finalizar();
+        };
+        solapa.addEventListener("transitionend", alTerminar);
+        setTimeout(finalizar, respaldoMs);
+    });
+}
 
 function esperar(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -26,8 +43,10 @@ async function abrirSobre() {
     const desplazamiento = esCelular ? -155 : -190;
 
     // 1. Esperar a que termine de abrirse la solapa
-    await esperar(10000);
-
+    //await esperar(10000);
+    await esperarSolapa(document.querySelector(".solapa"), 2000);
+    await esperar(400);
+    
     // 2. Sacar la tarjeta
     tarjeta.classList.add("salir");
 
