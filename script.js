@@ -31,7 +31,27 @@ async function abrirSobre() {
     const desplazamiento = esCelular ? -155 : -190;
 
     // 1. Esperar a que termine de abrirse la solapa
-    await esperar(1000);
+    // 1. Abrir y esperar a que termine realmente la solapa
+    await new Promise(resolve => {
+
+        const finalizar = (evento) => {
+
+            if (evento.propertyName !== "transform") return;
+
+            sobre.querySelector(".solapa").removeEventListener(
+                "transitionend",
+                finalizar
+            );
+
+            resolve();
+        };
+
+        sobre.querySelector(".solapa").addEventListener(
+            "transitionend",
+            finalizar
+        );
+
+    });
 
     // 2. Sacar la tarjeta
     tarjeta.classList.add("salir");
