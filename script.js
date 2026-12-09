@@ -47,7 +47,6 @@ async function abrirSobre() {
     //await esperarSolapa(document.querySelector(".solapa"), 1600);
     
     // 2. Sacar la tarjeta en el siguiente cuadro de animación
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     tarjeta.classList.add("salir");
 
     // 3. Esperar a que termine de salir la tarjeta
