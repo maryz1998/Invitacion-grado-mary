@@ -1,25 +1,31 @@
 /* =================================
-   1. CONFIGURACIÓN GENERAL
+1. CONFIGURACIÓN GENERAL
 ================================= */
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
 
     background: #080808;
     color: #D4AF37;
 
     font-family: 'Lora', serif;
+    overflow-x: hidden;
 }
 
 /* Escena inicial */
 
 .escena {
     min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
 
     display: flex;
     flex-direction: column;
@@ -31,18 +37,15 @@ body {
 }
 
 /* =================================
-   2. SOBRE
+2. SOBRE
 ================================= */
 
 .sobre {
-
     position: relative;
-
-    /* Tamaño del sobre */
     width: 460px;
+    max-width: 100%;
     height: 260px;
 
-    /* Efecto 3D */
     perspective: 1000px;
 
     transition:
@@ -53,7 +56,6 @@ body {
 /* Fondo interior del sobre */
 
 .cuerpo {
-
     position: absolute;
     inset: 0;
 
@@ -71,7 +73,7 @@ body {
 }
 
 /* =================================
-   3. TARJETA QUE SALE DEL SOBRE
+3. TARJETA QUE SALE DEL SOBRE
 ================================= */
 
 .tarjeta {
@@ -117,19 +119,15 @@ body {
     line-height: 1.5;
 }
 
-/* La tarjeta sale hacia arriba */
-
 .sobre.abierto .tarjeta.salir {
-
     transform: translateY(-190px);
 }
 
 /* =================================
-   4. PARTE DELANTERA DEL SOBRE
+4. PARTE DELANTERA DEL SOBRE
 ================================= */
 
 .frente {
-
     position: absolute;
     inset: 0;
 
@@ -153,11 +151,10 @@ body {
 }
 
 /* =================================
-   5. SOLAPA SUPERIOR
+5. SOLAPA SUPERIOR
 ================================= */
 
 .solapa {
-
     position: absolute;
     inset: 0;
 
@@ -174,7 +171,6 @@ body {
     );
 
     transform-origin: top center;
-
     transform: rotateX(0deg);
 
     transition:
@@ -184,21 +180,16 @@ body {
     z-index: 5;
 }
 
-/* Cuando se abre el sobre */
-
 .sobre.abierto .solapa {
-
     transform: rotateX(180deg);
     z-index: 1;
-
 }
 
 /* =================================
-   6. SELLO DORADO
+6. SELLO DORADO
 ================================= */
 
 .sello {
-
     position: absolute;
 
     width: 60px;
@@ -239,121 +230,93 @@ body {
         transform 0.5s;
 }
 
-/* Desaparece el sello */
-
 .sobre.abierto .sello {
-
     opacity: 0;
-
-    transform:
-        translate(-50%, -50%)
-        scale(0.5);
-
+    transform: translate(-50%, -50%) scale(0.5);
     pointer-events: none;
-
 }
 
 /* =================================
-   7. ZOOM DE LA TARGETA
+7. ZOOM Y DESAPARICIÓN
 ================================= */
-
-
 
 .tarjeta.zoom {
     opacity: 0;
-
     transition:
         transform 2s ease-in,
         opacity 2s ease-in;
 }
 
-/* =================================
-   7. DESAPARICIÓN DEL SOBRE
-================================= */
-
 .sobre.desaparecer {
-
     opacity: 0;
-
     transform: scale(0.9);
-
     pointer-events: none;
-
 }
 
 /* =================================
-   8. BOTÓN
+8. BOTÓN
 ================================= */
 
 .mensaje {
-
     text-align: center;
-
     letter-spacing: 3px;
     font-size: 16px;
 }
 
 button {
-
     padding: 12px 28px;
-
     background: transparent;
-
     color: #D4AF37;
-
     border: 1px solid #D4AF37;
     border-radius: 3px;
-
     font-family: inherit;
     font-size: 15px;
-
     cursor: pointer;
-
-    transition: background 0.3s;
+    transition: background 0.3s, color 0.3s;
 }
 
 button:hover {
-
     background: #D4AF37;
     color: #080808;
-
 }
 
 /* =================================
-   9. INVITACIÓN COMPLETA
+9. INVITACIÓN COMPLETA
 ================================= */
 
 .invitacion {
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
 
     background: #080808;
     color: #D4AF37;
 
     display: flex;
     flex-direction: column;
-
     justify-content: flex-start;
     align-items: center;
 
     text-align: center;
 
-    min-height: 100vh;
-    min-height: 100dvh;
-
     overflow-y: auto;
     overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
 
     padding: 40px 20px 60px;
-
-    box-sizing: border-box;
 
     opacity: 0;
     visibility: hidden;
 
-    transition: opacity 1s ease;
+    transition: opacity 1s ease, visibility 1s ease;
 
     z-index: 20;
+}
+
+.invitacion > * {
+    flex-shrink: 0;
 }
 
 .invitacion.visible {
@@ -361,61 +324,75 @@ button:hover {
     visibility: visible;
 }
 
-/* Textos de la invitación */
+/* Textos y tipografía */
 
-.invitacion h1 {
-
-    font-size: clamp(35px, 7vw, 65px);
-
-    margin: 20px 0;
-
-    font-weight: normal;
-
-}
-.invitacion h1.titulo-principal {
-    font-size: 85px;
-}
 .encabezado {
-
     letter-spacing: 5px;
     font-size: 13px;
-
+    font-family: 'Lora', serif;
 }
 
 .linea-dorada {
-
     width: 150px;
+    max-width: 60%;
     height: 1px;
-
     background: #D4AF37;
-
-    margin: 15px;
-
+    margin: 15px auto;
 }
 
 .descripcion {
-
+    width: 100%;
     max-width: 450px;
-
     font-size: 18px;
     line-height: 1.8;
-
+    font-family: 'Lora', serif;
+    font-weight: 400;
 }
 
 .fecha,
 .lugar {
-
     margin-top: 30px;
-
     letter-spacing: 3px;
     font-size: 18px;
+    font-family: 'Lora', serif;
+}
 
+h1.titulo-formal {
+    font-family: 'Lora', serif;
+    font-weight: 700;
+}
+
+.tarjeta h2,
+.invitacion h1 {
+    font-family: 'Pinyon Script', cursive;
+    font-weight: normal;
+}
+
+.invitacion h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    margin: 20px 0;
+}
+
+.titulo-principal {
+    font-family: 'Pinyon Script', cursive;
+    font-weight: normal;
+}
+
+.invitacion h1.titulo-principal {
+    font-size: 85px;
+}
+
+.titulo-elegante {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 40px;
+    font-weight: normal;
 }
 
 /* Cuenta regresiva */
 
 .cuenta-regresiva {
-    margin-top: 5px;
+    margin-top: 10px;
+    width: 100%;
     text-align: center;
 }
 
@@ -427,6 +404,7 @@ button:hover {
 .contador {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 25px;
     margin-top: 20px;
 }
@@ -447,22 +425,32 @@ button:hover {
     letter-spacing: 2px;
 }
 
-/* Galería */
+/* Galería y adornos */
 
 .galeria {
+    width: 100%;
+    max-width: 450px;
     display: flex;
-    flex-direction: column; /* Una imagen debajo de otra */
+    flex-direction: column;
     align-items: center;
-    gap: 0px;
-    margin: 40px 20px;
+    gap: 0;
+    margin: 40px auto;
 }
+
 .galeria img {
     width: 100%;
     max-width: 450px;
     height: auto;
     object-fit: contain;
-    border: none; /* Sin borde */
+    border: none;
     display: block;
+}
+
+.decora {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
 }
 
 .decora img {
@@ -470,9 +458,9 @@ button:hover {
     max-width: 600px;
     height: auto;
     object-fit: contain;
-    border: none; /* Sin borde */
+    border: none;
     display: block;
-    margin: 0;
+    margin: 0 auto;
 }
 
 .mensaje-galeria h2 {
@@ -488,7 +476,8 @@ button:hover {
 /* Música */
 
 .musica {
-    margin: 25px 15px;
+    width: 100%;
+    margin: 25px auto;
     text-align: center;
 }
 
@@ -502,18 +491,19 @@ button:hover {
     width: 280px;
     max-width: 100%;
 }
+
 .corazon {
     color: #D4AF37;
     font-size: 40px;
-    margin-top: 0px;
+    margin-top: 0;
     line-height: 1;
 }
+
 /* =================================
-   10. ADAPTACIÓN A CELULARES
+10. ADAPTACIÓN A CELULARES
 ================================= */
 
 @media (max-width: 600px) {
-
     .escena {
         min-height: 100dvh;
         padding: 20px 12px;
@@ -521,25 +511,20 @@ button:hover {
     }
 
     .sobre {
-        width: min(90vw, 460px);
+        width: min(92vw, 460px);
         height: 210px;
     }
 
     .tarjeta {
         width: 90%;
-        height: 200px;
+        height: 190px;
         left: 5%;
         padding: 12px;
     }
 
-    /* Mantener el mismo movimiento de salida */
-    .sobre.abierto .tarjeta.salir {
-        transform: translateY(-155px);
-    }
-
-    /* Evitar conflictos con otras reglas */
+    .sobre.abierto .tarjeta.salir,
     .sobre.abierto .tarjeta:not(.zoom) {
-        transform: translateY(-155px);
+        transform: translateY(-150px);
     }
 
     .tarjeta h2 {
@@ -551,12 +536,24 @@ button:hover {
     }
 
     .invitacion {
-        padding: 20px 12px 40px;
-        min-height: 100dvh;
+        padding: 24px 14px 48px;
+    }
+
+    .encabezado {
+        letter-spacing: 3px;
+        font-size: 11px;
+    }
+
+    .invitacion h1 {
+        font-size: clamp(32px, 9vw, 48px);
     }
 
     .invitacion h1.titulo-principal {
-        font-size: clamp(42px, 12vw, 65px);
+        font-size: clamp(44px, 13vw, 66px);
+    }
+
+    .titulo-elegante {
+        font-size: clamp(28px, 8vw, 38px);
     }
 
     .descripcion {
@@ -567,12 +564,13 @@ button:hover {
 
     .fecha,
     .lugar {
-        font-size: 12px;
+        font-size: 13px;
         letter-spacing: 2px;
+        margin-top: 22px;
     }
 
     .contador {
-        gap: 13px;
+        gap: 14px;
     }
 
     .contador span {
@@ -584,23 +582,8 @@ button:hover {
         letter-spacing: 1px;
     }
 
-    /* Galería corregida */
     .galeria {
-        width: 100%;
-        margin: 30px 0;
-        gap: 0;
-    }
-
-    .galeria img {
-        width: 100%;
-        max-width: 450px;
-        height: auto;
-        object-fit: contain;
-    }
-
-    .decora img {
-        width: 100%;
-        height: auto;
+        margin: 28px auto;
     }
 
     .mensaje-galeria h2 {
@@ -621,44 +604,3 @@ button:hover {
         padding: 12px 22px;
     }
 }
-/* =================================
-   11. ESTILO LETRAS
-================================= */
-/* Texto general */
-body,
-.fecha,
-.lugar,
-.encabezado {
-    font-family: 'Lora', serif;
-}
-
-/* Títulos con Constantia */
-h1.titulo-formal{
-    font-family: 'Lora', serif;
-    font-weight: 700;
-}
-
-/* Títulos con Edwardian */
-.tarjeta h2,
-.invitacion h1 {
-    font-family: 'Pinyon Script', cursive;
-    font-weight: normal;
- 
-}
-.titulo-principal {
-    font-family: 'Pinyon Script', cursive;
-    font-size: 80px;
-    font-weight: normal;
-}
-
-.titulo-elegante {
-    font-family: 'Pinyon Script', cursive;
-    font-size: 40px;
-    font-weight: normal;
-}
-/* Texto descriptivo */
-.descripcion {
-    font-family: 'Lora', serif;
-    font-weight: 400;
-}
-
