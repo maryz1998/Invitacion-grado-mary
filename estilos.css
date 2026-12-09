@@ -183,8 +183,10 @@ body {
         transform 1.8s ease-in-out,
         z-index 0s 0.9s;
         
+        
     z-index: 5;
 
+    
 }
 
 .sobre.abierto .solapa {
@@ -528,7 +530,8 @@ h1.titulo-formal {
         padding: 12px;
     }
 
-    .sobre.abierto .tarjeta.salir{
+    .sobre.abierto .tarjeta.salir,
+    .sobre.abierto .tarjeta:not(.zoom) {
         transform: translateY(-150px);
     }
 
