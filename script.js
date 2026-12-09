@@ -24,7 +24,7 @@ function esperar(ms) {
 }
 
 async function abrirSobre() {
-
+    console.log("animacion v5 iniciada");
     const sobre = document.getElementById("sobre");
     const tarjeta = document.querySelector(".tarjeta");
     const invitacion = document.getElementById("invitacion");
@@ -45,9 +45,9 @@ async function abrirSobre() {
     // 1. Esperar a que termine de abrirse la solapa
     await esperar(2200);
     //await esperarSolapa(document.querySelector(".solapa"), 1600);
-
-
-    // 2. Sacar la tarjeta
+    
+    // 2. Sacar la tarjeta en el siguiente cuadro de animación
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     tarjeta.classList.add("salir");
 
     // 3. Esperar a que termine de salir la tarjeta
