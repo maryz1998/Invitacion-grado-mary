@@ -64,12 +64,16 @@ async function abrirSobre() {
     //    anchoPantalla / anchoTarjeta,
     //    altoPantalla / altoTarjeta
     //) * 1.25;
-    const zoomCalculado = Math.max(
-        anchoPantalla / anchoTarjeta,
-        altoPantalla / altoTarjeta
-    ) * (esCelular ? 1.15 : 1.5);
     
-    const zoom = Math.min(zoomCalculado, esCelular ? 3.5 : 5);
+    //const zoomCalculado = Math.max(
+    //    anchoPantalla / anchoTarjeta,
+    //    altoPantalla / altoTarjeta
+    //) * (esCelular ? 1.15 : 1.5);
+    
+    //const zoom = Math.min(zoomCalculado, esCelular ? 3.5 : 5);
+    const zoom = esCelular
+    ? 2.8
+    : Math.max(anchoPantalla / anchoTarjeta, altoPantalla / altoTarjeta) * 1.3;
 
     // 5. Preparar animación del zoom
     tarjeta.style.transition =
@@ -98,6 +102,8 @@ async function abrirSobre() {
     // Opcional: ocultar por completo tras la transición
     await esperar(1000);
     tarjeta.style.display = "none";
+    tarjeta.style.opacity = "0";
+    tarjeta.style.pointerEvents = "none";
 }
 
 
