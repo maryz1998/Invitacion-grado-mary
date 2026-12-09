@@ -61,8 +61,6 @@ body {
     transition:
         opacity 1s ease,
         transform 1s ease;
-    transform-style: preserve-3d;
-    isolation: isolate;
 }
 
 /* Fondo interior del sobre */
@@ -112,16 +110,13 @@ body {
 
     box-shadow: 0 3px 12px #0008;
 
-    transform: translateY(0);
-    transform-style: preserve-3d;
-
     z-index: 2;
 
-    transition: transform 1.2s ease,
-                opacity 1.2s ease;
+    transform-origin: center center;
 
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+    transition:
+        transform 1.2s ease,
+        opacity 1.2s ease;
 }
 
 .tarjeta h2 {
@@ -190,11 +185,9 @@ body {
 
     transition:
         transform 1s ease,
-        z-index 0s 1s;
+        z-index 0s 0.5s;
 
     z-index: 5;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
 }
 
 .sobre.abierto .solapa {
@@ -531,9 +524,7 @@ h1.titulo-formal {
         width: min(92vw, 460px);
         height: 210px;
     }
-    .sobre.abierto .tarjeta.salir {
-        transform: translateY(-155px);
-    }
+
     .tarjeta {
         width: 90%;
         height: 190px;
