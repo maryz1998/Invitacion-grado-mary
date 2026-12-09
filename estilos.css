@@ -458,7 +458,7 @@ h1.titulo-formal {
 
 .decora {
     width: 100%;
-    max-width: 600px;
+    max-width: 550px;
     display: flex;
     justify-content: center;
 }
