@@ -24,24 +24,40 @@ async function abrirSobre() {
     sobre.classList.add("abierto");
     boton.style.display = "none";
 
-    // 2. Esperar 1 segundo completo
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    // Detectar si estamos en celular
+    const esCelular = window.matchMedia("(max-width: 600px)").matches;
 
-    // 3. Esperar dos ciclos de renderizado
-    await new Promise(resolve =>
-        requestAnimationFrame(() =>
-            requestAnimationFrame(resolve)
-        )
-    );
+    // Distancia de salida según pantalla
+    const desplazamiento = esCelular ? -155 : -190;
 
-    // 4. Comprobar que la solapa terminó de girar
-    const transformacion = getComputedStyle(solapa).transform;
+    // 1. Esperar a que termine de abrirse la solapa
+    // 1. Abrir y esperar a que termine realmente la solapa
+    await new Promise(resolve => {
 
-    // 5. Sacar la tarjeta
+        const finalizar = (evento) => {
+
+            if (evento.propertyName !== "transform") return;
+
+            sobre.querySelector(".solapa").removeEventListener(
+                "transitionend",
+                finalizar
+            );
+
+            resolve();
+        };
+
+        sobre.querySelector(".solapa").addEventListener(
+            "transitionend",
+            finalizar
+        );
+
+    });
+    
+    // 2. Sacar la tarjeta
     tarjeta.classList.add("salir");
 
-    // 6. Esperar salida completa
-    await new Promise(resolve => setTimeout(resolve, 1200));
+    // 3. Esperar a que termine de salir la tarjeta
+    await esperar(1200);
 
     // 4. Calcular el zoom necesario
     const anchoPantalla = window.innerWidth;
@@ -71,8 +87,7 @@ async function abrirSobre() {
     tarjeta.style.opacity = "1";
 
     // 7. Esperar a que termine el zoom
-    //await esperar(2000);
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await esperar(2000);
 
     // 8. Desaparecer el sobre y mostrar la invitación
     sobre.classList.add("desaparecer");
