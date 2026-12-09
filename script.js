@@ -44,9 +44,9 @@ async function abrirSobre() {
 
     // 1. Esperar a que termine de abrirse la solapa
     //await esperar(10000);
-    await esperarSolapa(document.querySelector(".solapa"), 2000);
-    await esperar(400);
-    
+    await esperarSolapa(document.querySelector(".solapa"), 1600);
+
+
     // 2. Sacar la tarjeta
     tarjeta.classList.add("salir");
 
@@ -60,10 +60,16 @@ async function abrirSobre() {
     const anchoTarjeta = tarjeta.offsetWidth;
     const altoTarjeta = tarjeta.offsetHeight;
 
-    const zoom = Math.max(
+    //const zoom = Math.max(
+    //    anchoPantalla / anchoTarjeta,
+    //    altoPantalla / altoTarjeta
+    //) * 1.25;
+    const zoomCalculado = Math.max(
         anchoPantalla / anchoTarjeta,
         altoPantalla / altoTarjeta
-    ) * 1.25;
+    ) * (esCelular ? 1.15 : 1.5);
+    
+    const zoom = Math.min(zoomCalculado, esCelular ? 3.5 : 5);
 
     // 5. Preparar animación del zoom
     tarjeta.style.transition =
