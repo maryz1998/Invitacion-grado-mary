@@ -43,8 +43,8 @@ async function abrirSobre() {
     const desplazamiento = esCelular ? -155 : -190;
 
     // 1. Esperar a que termine de abrirse la solapa
-    //await esperar(10000);
-    await esperarSolapa(document.querySelector(".solapa"), 1600);
+    await esperar(1600);
+    //await esperarSolapa(document.querySelector(".solapa"), 1600);
 
 
     // 2. Sacar la tarjeta
