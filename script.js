@@ -1,23 +1,11 @@
+
+// =================================
+//     JAVASCRIPT: ANIMACIÓN
+//================================= -->
+
 // =================================
 //     JAVASCRIPT: ANIMACIÓN
 // =================================
-function esperarSolapa(solapa, respaldoMs = 2000) {
-    return new Promise(resolve => {
-        let terminado = false;
-        const finalizar = () => {
-            if (!terminado) {
-                terminado = true;
-                solapa.removeEventListener("transitionend", alTerminar);
-                resolve();
-            }
-        };
-        const alTerminar = (e) => {
-            if (e.propertyName === "transform") finalizar();
-        };
-        solapa.addEventListener("transitionend", alTerminar);
-        setTimeout(finalizar, respaldoMs);
-    });
-}
 
 function esperar(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -43,15 +31,13 @@ async function abrirSobre() {
     const desplazamiento = esCelular ? -155 : -190;
 
     // 1. Esperar a que termine de abrirse la solapa
-    await esperar(1600);
-    //await esperarSolapa(document.querySelector(".solapa"), 1600);
-
+    await esperar(1000);
 
     // 2. Sacar la tarjeta
     tarjeta.classList.add("salir");
 
     // 3. Esperar a que termine de salir la tarjeta
-    await esperar(1300);
+    await esperar(1200);
 
     // 4. Calcular el zoom necesario
     const anchoPantalla = window.innerWidth;
@@ -60,20 +46,14 @@ async function abrirSobre() {
     const anchoTarjeta = tarjeta.offsetWidth;
     const altoTarjeta = tarjeta.offsetHeight;
 
-    //const zoom = Math.max(
-    //    anchoPantalla / anchoTarjeta,
-    //    altoPantalla / altoTarjeta
-    //) * 1.25;
-    const zoomCalculado = Math.max(
+    const zoom = Math.max(
         anchoPantalla / anchoTarjeta,
         altoPantalla / altoTarjeta
-    ) * (esCelular ? 1.15 : 1.5);
-    
-    const zoom = Math.min(zoomCalculado, esCelular ? 3.5 : 5);
+    ) * 1.5;
 
     // 5. Preparar animación del zoom
     tarjeta.style.transition =
-        "transform 2.2s ease-in-out, opacity 1.8s ease-in-out";
+        "transform 2s ease-in, opacity 2s ease-in";
 
     tarjeta.style.zIndex = "30";
 
@@ -89,15 +69,9 @@ async function abrirSobre() {
     // 7. Esperar a que termine el zoom
     await esperar(2000);
 
-    // 8. Desaparecer el sobre, ocultar la tarjeta y mostrar la invitación
+    // 8. Desaparecer el sobre y mostrar la invitación
     sobre.classList.add("desaparecer");
-    tarjeta.style.opacity = "0";
-    tarjeta.style.pointerEvents = "none";
     invitacion.classList.add("visible");
-
-    // Opcional: ocultar por completo tras la transición
-    await esperar(1000);
-    tarjeta.style.display = "none";
 }
 
 
