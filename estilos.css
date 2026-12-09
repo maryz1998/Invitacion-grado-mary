@@ -179,24 +179,12 @@ body {
     transform-origin: top center;
     transform: rotateX(0deg);
     
+    transition:
+        transform 1.8s ease-in-out,
+        z-index 0s 0.9s;
+        
     z-index: 5;
 
-    @keyframes abrirSolapa {
-        0% {
-            transform: rotateX(0deg);
-            z-index: 5;
-        }
-        45% {
-            z-index: 5;
-        }
-        55% {
-            z-index: 1;
-        }
-        100% {
-            transform: rotateX(180deg);
-            z-index: 1;
-        }
-    }
 }
 
 .sobre.abierto .solapa {
@@ -540,7 +528,7 @@ h1.titulo-formal {
         padding: 12px;
     }
 
-    .sobre.abierto .tarjeta.salir {
+    .sobre.abierto .tarjeta.salir{
         transform: translateY(-150px);
     }
 
