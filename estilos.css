@@ -188,7 +188,7 @@ body {
 }
 
 .sobre.abierto .solapa {
-    transform: rotateX(-165deg);
+    transform: rotateX(180deg);
     z-index: 1;
 }
 
