@@ -185,6 +185,8 @@ body {
         z-index 0s 0.9s;
 
     z-index: 5;
+    will-change: transform;
+    backface-visibility: visible;
 }
 
 .sobre.abierto .solapa {
